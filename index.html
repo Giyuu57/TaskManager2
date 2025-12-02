@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Tracker - Your Self-Improvement Journey</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Main Container -->
+    <div class="container">
+        
+        <!-- Header -->
+        <header>
+            <h1>🚀 Daily Tracker</h1>
+            <p>Your Personal Self-Improvement Dashboard</p>
+        </header>
+
+        <!-- Motivation Quote -->
+        <div class="motivation-box" id="motivationBox">
+            <p id="motivationQuote"></p>
+        </div>
+
+        <!-- Top Action Bar -->
+        <div class="top-bar">
+            <button class="btn" id="setupRoutineBtn">⚙️ Setup Daily Routine</button>
+            <button class="btn btn-secondary" id="viewWeeklySummaryBtn">📊 Weekly Summary</button>
+            <button class="btn btn-secondary" id="todayBtn">📅 Today</button>
+        </div>
+
+        <!-- Streak Display -->
+        <div class="streak-container">
+            <div class="streak-box">
+                <span class="streak-icon">🔥</span>
+                <div class="streak-info">
+                    <div class="streak-number" id="streakNumber">0</div>
+                    <div class="streak-label">Day Streak</div>
+                </div>
+            </div>
+            <div class="streak-box">
+                <span class="streak-icon">✅</span>
+                <div class="streak-info">
+                    <div class="streak-number" id="totalCompleted">0</div>
+                    <div class="streak-label">Total Tasks</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Calendar Container -->
+        <div class="calendar-container">
+            <div class="calendar-header">
+                <h2 id="calendarMonthYear">January 2024</h2>
+                <div class="calendar-nav">
+                    <button class="nav-btn" id="prevMonthBtn">◀</button>
+                    <button class="nav-btn" id="todayBtnCal">📍</button>
+                    <button class="nav-btn" id="nextMonthBtn">▶</button>
+                </div>
+            </div>
+
+            <!-- Day Labels -->
+            <div class="calendar-grid" id="dayLabels">
+                <div class="day-label">Sun</div>
+                <div class="day-label">Mon</div>
+                <div class="day-label">Tue</div>
+                <div class="day-label">Wed</div>
+                <div class="day-label">Thu</div>
+                <div class="day-label">Fri</div>
+                <div class="day-label">Sat</div>
+            </div>
+
+            <!-- Calendar Days -->
+            <div class="calendar-grid" id="calendarDays"></div>
+        </div>
+
+    </div>
+
+    <!-- Modal: Daily Routine Setup -->
+    <div class="modal" id="routineSetupModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>⚙️ Setup Your Daily Routine</h2>
+                <button class="close-btn" id="closeRoutineModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p class="modal-description">Add tasks that you want to complete every day. These will appear automatically for each day.</p>
+                
+                <div class="routine-input-group">
+                    <input type="text" id="newRoutineTaskInput" placeholder="Enter a routine task (e.g., Exercise, Study, Meditate)" />
+                    <button class="btn" id="addRoutineTaskBtn">➕ Add Task</button>
+                </div>
+
+                <div class="routine-list" id="routineTasksList">
+                    <!-- Routine tasks will be added here -->
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn" id="saveRoutineBtn">💾 Save Routine</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Daily Panel -->
+    <div class="modal" id="dailyPanelModal">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <div>
+                    <h2 id="dailyPanelDate">January 1, 2024</h2>
+                    <button class="star-btn" id="starDayBtn" title="Mark as Important">⭐</button>
+                </div>
+                <button class="close-btn" id="closeDailyPanel">&times;</button>
+            </div>
+            
+            <div class="modal-body">
+                <!-- Progress Bar -->
+                <div class="progress-section">
+                    <div class="progress-label">
+                        <span>Daily Progress</span>
+                        <span id="progressPercentage">0%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                </div>
+
+                <!-- Tasks Section -->
+                <div class="tasks-section">
+                    <h3>📋 Daily Tasks</h3>
+                    <div class="tasks-list" id="dailyTasksList">
+                        <!-- Tasks will be loaded here -->
+                    </div>
+
+                    <!-- Add Custom Task -->
+                    <div class="add-task-group">
+                        <input type="text" id="customTaskInput" placeholder="Add a custom task for today..." />
+                        <button class="btn" id="addCustomTaskBtn">➕ Add</button>
+                    </div>
+                </div>
+
+                <!-- Notes Section -->
+                <div class="notes-section">
+                    <h3>📝 Daily Notes & Reflection</h3>
+                    <textarea id="dailyNotesTextarea" placeholder="Write your thoughts, reflections, or notes for the day..."></textarea>
+                    <button class="btn" id="saveNotesBtn">💾 Save Notes</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Weekly Summary -->
+    <div class="modal" id="weeklySummaryModal">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h2>📊 Weekly Summary</h2>
+                <button class="close-btn" id="closeWeeklySummary">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="summary-stats">
+                    <div class="stat-card">
+                        <div class="stat-number" id="weeklyTasksCompleted">0</div>
+                        <div class="stat-label">Tasks Completed</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="weeklyCompletionRate">0%</div>
+                        <div class="stat-label">Completion Rate</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="weeklyStreak">0</div>
+                        <div class="stat-label">Current Streak</div>
+                    </div>
+                </div>
+
+                <div class="weekly-details">
+                    <h3>📅 This Week's Overview</h3>
+                    <div id="weeklyDetailsContent">
+                        <!-- Weekly details will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Overlay -->
+    <div class="modal-overlay" id="modalOverlay"></div>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
